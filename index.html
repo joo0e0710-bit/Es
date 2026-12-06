@@ -1,0 +1,1254 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>스페인어 시험 대비 6일차 학습지 (제13과~제17과)</title>
+  <!-- Load Inter and Noto Sans KR for crisp legibility in Korean & Spanish -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans KR', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            ink: '#111111',
+            muted: '#525252',
+            line: '#e5e5e5',
+            surface: '#fafafa',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Base editorial & printable worksheet styling */
+    body {
+      background-color: #ffffff;
+      color: #111111;
+      font-family: 'Inter', 'Noto Sans KR', system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .es-text {
+      font-family: 'Inter', 'Noto Sans KR', sans-serif;
+      letter-spacing: -0.01em;
+    }
+
+    /* Subtle collapsible panel transition */
+    .reveal-box {
+      border-left: 2px solid #111111;
+      background-color: #fafafa;
+    }
+
+    /* Print / Save as PDF rules */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 14mm 12mm;
+      }
+
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+        font-size: 10pt;
+        line-height: 1.45;
+      }
+
+      .no-print {
+        display: none !important;
+      }
+
+      .print-only {
+        display: block !important;
+      }
+
+      .day-sheet {
+        break-inside: avoid;
+        page-break-inside: avoid;
+        border: 1px solid #d4d4d4 !important;
+        box-shadow: none !important;
+        margin-bottom: 18px !important;
+      }
+
+      .exercise-card {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      input[type="text"],
+      textarea {
+        border: none !important;
+        border-bottom: 1px solid #737373 !important;
+        border-radius: 0 !important;
+        background: transparent !important;
+        padding-left: 2px !important;
+        padding-right: 2px !important;
+      }
+
+      .reveal-content {
+        display: block !important;
+      }
+    }
+
+    .print-only {
+      display: none;
+    }
+  </style>
+</head>
+<body class="bg-white text-ink min-h-screen">
+  <!-- Top Sticky Header & Controls -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-line no-print">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3.5">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="inline-block text-[11px] font-semibold tracking-wider uppercase px-2 py-0.5 rounded bg-ink text-white">
+              LECCIONES 13–17
+            </span>
+            <span class="text-xs text-muted">대화문 제외 · 예문 &amp; 연습문제 중심</span>
+          </div>
+          <h1 class="text-lg sm:text-xl font-bold tracking-tight text-ink mt-1">
+            스페인어 시험 대비 6일차 학습지
+          </h1>
+        </div>
+
+        <!-- Global Action Buttons -->
+        <div class="flex flex-wrap items-center gap-2">
+          <button
+            id="btn-toggle-all-answers"
+            type="button"
+            class="px-3 py-1.5 text-xs font-medium rounded-lg border border-neutral-300 bg-white hover:bg-neutral-100 text-ink transition cursor-pointer"
+          >
+            전체 정답 보기
+          </button>
+          <button
+            id="btn-toggle-all-notes"
+            type="button"
+            class="px-3 py-1.5 text-xs font-medium rounded-lg border border-neutral-300 bg-white hover:bg-neutral-100 text-ink transition cursor-pointer"
+          >
+            전체 힌트·해설 보기
+          </button>
+          <button
+            id="btn-print-pdf"
+            type="button"
+            class="px-3 py-1.5 text-xs font-medium rounded-lg border border-ink bg-ink text-white hover:bg-neutral-800 transition cursor-pointer"
+          >
+            인쇄 / PDF 저장
+          </button>
+          <button
+            id="btn-reset-progress"
+            type="button"
+            class="px-3 py-1.5 text-xs font-medium rounded-lg border border-neutral-200 text-muted hover:text-ink hover:border-neutral-400 transition cursor-pointer"
+          >
+            초기화
+          </button>
+        </div>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="mt-3 pt-3 border-t border-neutral-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div class="flex items-center gap-3 flex-1">
+          <span class="text-xs font-medium text-muted whitespace-nowrap">학습 진행률</span>
+          <div class="w-full max-w-xs h-2 bg-neutral-100 rounded-full overflow-hidden border border-neutral-200/70">
+            <div id="progress-bar-fill" class="h-full bg-ink transition-all duration-300" style="width: 0%;"></div>
+          </div>
+          <span id="progress-summary-text" class="text-xs font-semibold text-ink tabular-nums whitespace-nowrap">
+            0 / 0 문항 완료 (0%)
+          </span>
+        </div>
+        <div id="toast-message" class="text-xs font-medium text-neutral-700 h-4"></div>
+      </div>
+
+      <!-- Day Selector Tabs -->
+      <nav aria-label="학습 일차 선택" class="mt-3 flex items-center gap-1.5 overflow-x-auto pb-1">
+        <button data-tab="day1" type="button" class="day-tab px-3 py-1.5 text-xs font-semibold rounded-lg border transition whitespace-nowrap cursor-pointer">
+          1일차 · 13과
+        </button>
+        <button data-tab="day2" type="button" class="day-tab px-3 py-1.5 text-xs font-semibold rounded-lg border transition whitespace-nowrap cursor-pointer">
+          2일차 · 14과
+        </button>
+        <button data-tab="day3" type="button" class="day-tab px-3 py-1.5 text-xs font-semibold rounded-lg border transition whitespace-nowrap cursor-pointer">
+          3일차 · 15과
+        </button>
+        <button data-tab="day4" type="button" class="day-tab px-3 py-1.5 text-xs font-semibold rounded-lg border transition whitespace-nowrap cursor-pointer">
+          4일차 · 16–17과
+        </button>
+        <button data-tab="day5" type="button" class="day-tab px-3 py-1.5 text-xs font-semibold rounded-lg border transition whitespace-nowrap cursor-pointer">
+          5일차 · 빈칸·오류
+        </button>
+        <button data-tab="day6" type="button" class="day-tab px-3 py-1.5 text-xs font-semibold rounded-lg border transition whitespace-nowrap cursor-pointer">
+          6일차 · 정오·작문
+        </button>
+        <button data-tab="all" type="button" class="day-tab px-3 py-1.5 text-xs font-semibold rounded-lg border transition whitespace-nowrap cursor-pointer">
+          전체 보기 / 인쇄용
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Print Header (Visible only when printing) -->
+  <div class="print-only max-w-5xl mx-auto px-4 pb-3 mb-4 border-b border-neutral-400">
+    <div class="flex justify-between items-baseline">
+      <h1 class="text-lg font-bold">스페인어 시험 대비 6일차 학습지 (Lecciones 13–17)</h1>
+      <span class="text-xs text-neutral-600">이름: ___________________ · 날짜: ___________________</span>
+    </div>
+    <p class="text-xs text-neutral-600 mt-1">
+      범위: 제13과~제17과 대화문 제외 예문 및 연습문제 (빈칸 채우기 · 틀린 문법 찾기 · 고치기/그대로 두기 · 작문)
+    </p>
+  </div>
+
+  <!-- Main Content Area -->
+  <main id="worksheet-container" class="max-w-5xl mx-auto px-4 sm:px-6 py-6 space-y-8">
+    <!-- Day sheets are rendered dynamically by JavaScript -->
+  </main>
+
+  <!-- Footer -->
+  <footer class="max-w-5xl mx-auto px-4 sm:px-6 py-8 mt-8 border-t border-line text-xs text-muted flex flex-col sm:flex-row justify-between gap-2 no-print">
+    <span>입력한 답안과 체크 상태는 브라우저(localStorage)에 자동 저장됩니다.</span>
+    <span>Tip: '전체 보기 / 인쇄용'을 선택한 뒤 '인쇄 / PDF 저장'을 누르면 6일차 전체를 한 번에 출력할 수 있습니다.</span>
+  </footer>
+
+  <script>
+    /**
+     * 6-Day Spanish Grammar Study Worksheet Data (Lecciones 13–17)
+     * Focused on grammar explanations, examples, and 4 exam formats:
+     * - fill: 빈칸 채우기
+     * - error: 틀린 문법 찾기 (시제·인칭·법·일치·대명사)
+     * - judge: 고치기 / 그대로 두기 (정오 판별)
+     * - comp: 작문 (한국어 -> 스페인어)
+     */
+    const WORKSHEET_DAYS = [
+      {
+        id: 'day1',
+        badge: 'DAY 01 · LECCIÓN 13',
+        title: '1일차: 완료 시제, 접속사, 관사[II]와 중성 lo',
+        subtitle: '현재완료·과거완료 vs 부정과거 · 접속사 짝꿍과 변형 · 관사 생략 및 중성 lo 구분',
+        grammarBlocks: [
+          {
+            heading: '1. 현재완료·과거완료 vs 부정과거',
+            body: '현재완료(haber 현재 + p.p.)는 현재까지 이어지는 시점·경험·근접 완료(hoy, esta semana, este siglo, hace un rato, todavía, ya, alguna vez)에, 과거완료(haber 불완료과거 + p.p.)는 과거 기준 시점보다 앞선 사건(대과거)에 쓰입니다. 부정과거(ayer, la semana pasada 등)는 현재와 단절된 과거 시점을 나타냅니다.',
+            examples: [
+              { es: 'Ayer mi hija pequeña leyó muchos libros, pero hoy no ha leído nada.', ko: '어제 내 어린 딸은 책을 많이 읽었지만, 오늘은 아무것도 읽지 않았다.' },
+              { es: 'Cuando Carlos llegó a la escuela, la clase ya había terminado.', ko: '카를로스가 학교에 도착했을 때, 수업은 이미 끝나 있었다.' },
+              { es: 'Todavía no he terminado mis tareas. (haber와 p.p. 사이 분리 불가)', ko: '나는 아직 내 과제를 끝내지 못했다.' }
+            ]
+          },
+          {
+            heading: '2. 접속사 변형과 의미 구조',
+            body: 'y는 i-/hi- 앞에서 e로, o는 o-/ho- 앞에서 u로 바뀝니다(단, hie- 앞은 y 유지). 대조·부정은 no A sino B, no solo A sino (que) también B, más bien, ni ~ ni ~를 쓰고, 이유·시간·결과는 puesto que / ya que / como, en tanto que, apenas, tan/tanto... que, de modo que를 활용합니다.',
+            examples: [
+              { es: 'Mi padre habla francés e inglés. / Tengo siete u ocho bolígrafos.', ko: '우리 아버지는 프랑스어와 영어를 하신다. / 볼펜이 일곱 혹은 여덟 개 있다.' },
+              { es: 'Ese hombre no solo fuma sino que también bebe alcohol.', ko: '그 남자는 담배를 피울 뿐만 아니라 술도 마신다.' },
+              { es: 'Ella estaba tan cansada que no pudo salir. / Apenas terminaste, te fuiste.', ko: '그녀는 너무 피곤해서 나갈 수 없었다. / 네가 마치자마자 너는 가 버렸다.' }
+            ]
+          },
+          {
+            heading: '3. 관사[II] 생략·정관사 용법과 중성 lo',
+            body: 'ser 뒤 직업·국적은 무관사(단, 수식어 동반 시 관사 가능), 직접 부르는 호칭은 정관사 생략, 신체 부위·소유물 앞은 소유형용사 대신 정관사를 씁니다. lo는 lo + 형용사/과거분사, lo que + 동사(~하는 것)로 쓰이거나 ser·estar·parecer의 보어를 대신합니다.',
+            examples: [
+              { es: 'Mi padre es cocinero. / Es un cocinero muy famoso.', ko: '아버지는 요리사이시다. / 아주 유명한 요리사이시다.' },
+              { es: 'Las suecas tienen los ojos azules. / Ayer me dolió la cabeza.', ko: '스웨덴 여성들은 보통 파란 눈을 가졌다. / 어제 나는 머리가 아팠다.' },
+              { es: '¿Está cansado el profesor? – Sí, lo está desde hace tres horas.', ko: '선생님 피곤하세요? – 네, 세 시간 전부터 그러고 계세요.' }
+            ]
+          }
+        ],
+        exercises: [
+          {
+            id: 'd1-e1',
+            type: 'fill',
+            typeLabel: '빈칸 채우기',
+            prompt: 'Esta semana nosotras (ir) ________ varias veces a la cafetería.',
+            hint: 'esta semana는 현재 시점을 포함하는 기간입니다. nosotros/nosotras 1인칭 복수 현재완료를 확인하세요.',
+            answer: 'hemos ido',
+            rationale: 'esta semana가 현재를 포함하므로 현재완료(haber 현재 + 과거분사)를 쓰며, 1인칭 복수이므로 hemos ido가 됩니다.'
+          },
+          {
+            id: 'd1-e2',
+            type: 'fill',
+            typeLabel: '빈칸 채우기',
+            prompt: 'Cuando María llegó a la escuela, sus compañeros ya (llegar) ________.',
+            hint: '마리아가 도착한 과거 시점보다 동료들이 도착한 시점이 더 앞섭니다.',
+            answer: 'habían llegado',
+            rationale: '과거 시점(llegó)보다 먼저 일어난 일이므로 과거완료(habían llegado)를 사용합니다.'
+          },
+          {
+            id: 'd1-e3',
+            type: 'fill',
+            typeLabel: '빈칸 채우기',
+            prompt: 'No puedo creer ________ que ella me dijo ayer.',
+            hint: '그녀가 나에게 말했던 것(추상적·명사화된 내용)을 나타내는 중성 표현을 넣으세요.',
+            answer: 'lo',
+            rationale: 'lo que + 동사는 "~하는 것"이라는 뜻으로, 그녀가 말한 내용을 받으므로 lo가 알맞습니다.'
+          },
+          {
+            id: 'd1-e4',
+            type: 'error',
+            typeLabel: '틀린 문법 찾기',
+            prompt: 'Ayer yo he estudiado mucho, pero hoy no estudié nada.',
+            hint: '시간 부사 ayer와 hoy가 각각 어떤 시점과 어울리는지 비교해 보세요.',
+            answer: 'he estudiado → estudié / estudié → he estudiado (Ayer yo estudié mucho, pero hoy no he estudiado nada.)',
+            rationale: 'ayer는 완료된 과거이므로 부정과거(estudié), hoy는 현재를 포함한 시점이므로 현재완료(he estudiado)를 써야 합니다.'
+          },
+          {
+            id: 'd1-e5',
+            type: 'error',
+            typeLabel: '틀린 문법 찾기',
+            prompt: 'Ella tenía tanto dinero que no sabía cómo gastarlo.',
+            hint: 'dinero가 명사인지 형용사인지 확인하고 tan과 tanto의 쓰임을 떠올려 보세요.',
+            answer: '정답 문장(오류 없음) — 단, 형용사/부사 수식 시 tan으로 바뀌는지 대조하세요.',
+            rationale: 'dinero는 불가산 명사이므로 명사를 수식하는 tanto가 맞습니다. 형용사·부사 앞에서는 tan을 씁니다.'
+          },
+          {
+            id: 'd1-e6',
+            type: 'judge',
+            typeLabel: '고치기 / 그대로 두기',
+            prompt: '¿Cómo está, el señor López? (문맥: 직접 말을 건네며 안부를 묻는 호칭)',
+            hint: '직접 부르는 호칭일 때 존칭 앞 정관사 사용 여부를 확인하세요.',
+            answer: '고침 → ¿Cómo está, señor López?',
+            rationale: '대화문/직접 부르는 호칭으로 쓰인 존칭 앞에는 정관사 el을 생략합니다.'
+          },
+          {
+            id: 'd1-e7',
+            type: 'judge',
+            typeLabel: '고치기 / 그대로 두기',
+            prompt: 'Carmen es simpática, ¿no? – Sí, lo es.',
+            hint: 'ser 동사의 보어(simpática)를 받는 중성대명사 lo의 용법을 점검하세요.',
+            answer: '그대로 둠 (옳은 문장)',
+            rationale: 'ser, estar, parecer의 보어(형용사·명사 등)를 대신할 때 중성대명사 lo를 사용하는 것이 맞습니다.'
+          },
+          {
+            id: 'd1-e8',
+            type: 'comp',
+            typeLabel: '작문',
+            prompt: '루이스는 아직 아르헨티나 소고기를 먹어 보질 못했다.',
+            hint: 'todavía no + 현재완료, "먹어 보다"는 probar, "아르헨티나 소고기"는 carne argentina를 활용해 보세요.',
+            answer: 'Luis todavía no ha probado la carne argentina.',
+            rationale: '현재까지의 경험 부정이므로 todavía no ha probado를 쓰고, carne argentina 앞에 정관사 la를 붙입니다.'
+          }
+        ]
+      },
+      {
+        id: 'day2',
+        badge: 'DAY 02 · LECCIÓN 14',
+        title: '2일차: 관계사와 수사[II]',
+        subtitle: '관계대명사·관계형용사·관계부사 · 100 이상 기수와 서수',
+        grammarBlocks: [
+          {
+            heading: '1. 관계대명사(que, quien, el que, el cual, lo que/lo cual)',
+            body: 'que는 사람·사물 모두 가능하고 성·수 변화가 없습니다. quien/quienes는 선행사가 사람일 때 쓰며, 주격 설명절에는 단독 가능하지만 제한절에서는 전치사 + quien 형태를 취합니다. el/la/los/las que와 el/la cual/los cuales/las cuales는 전치사 동반이나 선행사 구분에 쓰이고, lo que/lo cual은 앞 문장·내용을 받습니다(lo cual은 선행 문장 필수).',
+            examples: [
+              { es: 'El profesor de quien hablamos ayer se fue a su país.', ko: '어제 우리가 이야기한 그 교수는 그의 나라로 갔다.' },
+              { es: 'La universidad en la que estudiamos es famosa.', ko: '우리가 공부하는 대학은 유명하다.' },
+              { es: 'Los alumnos estudian mucho, por lo que (cual) estoy contento.', ko: '학생들이 열심히 공부해서 나는 그것이 만족스럽다.' }
+            ]
+          },
+          {
+            heading: '2. 관계형용사(cuyo, cuanto)와 관계부사(donde, cuando, como)',
+            body: 'cuyo/-a/-os/-as는 선행사의 소유를 나타내지만 성·수는 뒤따르는 피수식 명사에 일치합니다. cuanto/-a/-os/-as는 수량("~하는 모두/전부")을 나타내며, donde(장소), cuando(때), como(방법)는 관계부사로 쓰입니다.',
+            examples: [
+              { es: 'Salgo con una chica mexicana, cuyos padres viven en Monterrey.', ko: '나는 부모님이 몬테레이에 사시는 멕시코 여자와 사귄다.' },
+              { es: 'Puedo darte todo cuanto tengo ahora.', ko: '나는 내가 지금 갖고 있는 모든 것을 너에게 줄 수 있다.' },
+              { es: 'El piso donde (= en que) vivo está en segunda planta.', ko: '내가 사는 아파트는 2층에 있다.' }
+            ]
+          },
+          {
+            heading: '3. 수사[II]: 100 이상 기수와 서수',
+            body: '100은 단독/명사 앞 cien, 101~199는 ciento(ciento sesenta y nueve). 500(quinientos), 700(setecientos), 900(novecientos)은 불규칙이며 200~900은 뒤 명사와 성 일치(-os/-as)합니다. mil은 복수형이 없으나 miles de(~천 명의)처럼 명사로 쓰일 때 복수 가능하고, millón 뒤에는 de + 명사가 옵니다.',
+            examples: [
+              { es: 'quinientos quince euros / setecientas cuarenta y una sillas', ko: '515유로 / 741개의 의자' },
+              { es: 'cien mil / miles de personas / un millón de euros', ko: '10만 / 수천 명의 사람들 / 100만 유로' },
+              { es: 'undécimo(-a) 11번째 · vigésimo(-a) 20번째 · trigésimo(-a) 30번째', ko: '대표 서수 표기' }
+            ]
+          }
+        ],
+        exercises: [
+          {
+            id: 'd2-e1',
+            type: 'fill',
+            typeLabel: '빈칸 채우기',
+            prompt: 'Fuimos a la cafetería nueva, ________ diseño nos gustó mucho.',
+            hint: '카페의 디자인이라는 소유 관계를 나타내며, 뒤 명사 diseño(남성 단수)에 성·수를 맞추세요.',
+            answer: 'cuyo',
+            rationale: '소유 관계형용사 cuyo는 수식 받는 명사 diseño(남성 단수)에 맞춰 cuyo가 됩니다.'
+          },
+          {
+            id: 'd2-e2',
+            type: 'fill',
+            typeLabel: '빈칸 채우기',
+            prompt: '________ mil menos treinta mil son setenta mil.',
+            hint: '100,000을 뜻하는 100 + mil 표현을 확인하세요.',
+            answer: 'Cien',
+            rationale: '100,000은 cien mil로 씁니다.'
+          },
+          {
+            id: 'd2-e3',
+            type: 'fill',
+            typeLabel: '빈칸 채우기',
+            prompt: 'Ana no ha venido a verme, ________ lamento mucho.',
+            hint: '앞 문장 전체(아나가 보러 오지 않은 일)를 받아 유감이라는 뜻을 나타내는 관계사를 넣으세요.',
+            answer: 'lo que / lo cual',
+            rationale: '앞 절 전체를 선행사로 받을 때는 lo que 또는 lo cual을 씁니다.'
+          },
+          {
+            id: 'd2-e4',
+            type: 'error',
+            typeLabel: '틀린 문법 찾기',
+            prompt: 'El chico a quien vi ayer en el gimnasio es Marcos. / Lo cual piensas es bueno.',
+            hint: '앞 문장의 제한절 전치사+quien과 뒷문장의 선행사 없는 lo cual 사용 가능 여부를 보세요.',
+            answer: 'Lo cual piensas → Lo que piensas (앞 문장은 옳고, 뒷문장은 선행 문장이 없으므로 lo que를 써야 함)',
+            rationale: 'lo cual은 앞 문장이나 내용을 받아야 하므로, 선행 문장 없이 "~하는 것"을 뜻할 때는 lo que를 사용합니다.'
+          },
+          {
+            id: 'd2-e5',
+            type: 'error',
+            typeLabel: '틀린 문법 찾기',
+            prompt: 'Compre quinientos cincuenta y tres libros.',
+            hint: '500의 스페인어 철자와 뒤따르는 명사 libros의 성·수 일치를 확인하세요.',
+            answer: 'Compre → Compré (악센트) — quinientos cincuenta y tres libros 형태 자체는 옳음',
+            rationale: '500은 불규칙 quinientos이고 libros가 남성 복수이므로 quinientos가 맞습니다. 단, 1인칭 단수 과거는 compré로 악센트가 필요합니다.'
+          },
+          {
+            id: 'd2-e6',
+            type: 'judge',
+            typeLabel: '고치기 / 그대로 두기',
+            prompt: 'Pedro, quien estudió en la universidad, llegó a ser abogado.',
+            hint: '콤마로 분리된 설명적 용법에서 사람 선행사 뒤 주격 quien의 쓰임을 보세요.',
+            answer: '그대로 둠 (옳은 문장)',
+            rationale: '사람 선행사(Pedro)를 설명하는 설명적 관계절에서는 주격 quien을 사용할 수 있습니다.'
+          },
+          {
+            id: 'd2-e7',
+            type: 'judge',
+            typeLabel: '고치기 / 그대로 두기',
+            prompt: 'Salgo con una chica, cuya padres viven en Madrid.',
+            hint: 'cuyo의 성·수는 선행사 chica가 아니라 뒤 명사 padres에 일치해야 합니다.',
+            answer: '고침 → Salgo con una chica, cuyos padres viven en Madrid.',
+            rationale: 'cuyo는 뒤따르는 명사 padres(남성 복수)에 맞춰 cuyos로 일치시켜야 합니다.'
+          },
+          {
+            id: 'd2-e8',
+            type: 'comp',
+            typeLabel: '작문',
+            prompt: '내가 공부했던 것은 나에게 좋은 기회를 제공했다.',
+            hint: '"내가 공부했던 것"은 Lo que estudié, "제공했다"는 ofreció 또는 dio를 사용해 보세요.',
+            answer: 'Lo que estudié me ofreció (dio) una buena oportunidad.',
+            rationale: '"~했던 것"은 lo que + 과거시제 동사(estudié)로 표현합니다.'
+          }
+        ]
+      },
+      {
+        id: 'day3',
+        badge: 'DAY 03 · LECCIÓN 15',
+        title: '3일차: 접속법 현재와 다양한 용법',
+        subtitle: '접속법 현재 형성 · 명사절·형용사절·부사절 · 단문 접속법 vs 직설법',
+        grammarBlocks: [
+          {
+            heading: '1. 접속법 현재 변화형(규칙·불규칙·어간/철자 변화)',
+            body: '-ar 동사는 -e 계열, -er/-ir 동사는 -a 계열 어미를 취하며 직설법 1인칭 단수(yo) 어간을 기준으로 변합니다. -go 동사(tenga, haga, salga, venga, ponga), 모음 변화 동사(piense, pueda, vuelva 등 — nosotros/vosotros는 직설법과 달리 어간 변화 없음), 철자 변화(empiece, escoja, exija, saque), 완전 불규칙(sea, esté, vaya, dé, haya, sepa)을 익혀야 합니다.',
+            examples: [
+              { es: 'hablar → hable / comer → coma / vivir → viva', ko: '규칙 변화 대표형(1·3인칭 단수)' },
+              { es: 'tener → tenga / hacer → haga / ir → vaya / saber → sepa', ko: '불규칙 변화 대표형' },
+              { es: 'pensar → piense, pensemos / poder → pueda, podamos', ko: '1·2인칭 복수 어간 주의' }
+            ]
+          },
+          {
+            heading: '2. 명사절과 형용사절에서의 접속법',
+            body: '주절과 종속절 주어가 다르고 주절이 희망·요구·감정·명령·금지·의심/부정이나 무인칭 평가(es posible, es importante, es difícil 등)일 때 접속법을 씁니다. 형용사절에서는 선행사가 미정·불특정이거나 부정/의문일 때 접속법을 사용합니다.',
+            examples: [
+              { es: 'Quiero que tú estudies español. / Me alegro de que Juan haya aprobado.', ko: '나는 네가 스페인어를 공부하기를 원한다. / 후안이 시험에 통과해서 기쁘다.' },
+              { es: 'No conozco a nadie que sepa conducir.', ko: '나는 운전할 줄 아는 사람을 아무도 모른다.' },
+              { es: 'Es probable que la reunión se convoque la semana que viene.', ko: '회의가 다음 주에 소집될 수도 있다.' }
+            ]
+          },
+          {
+            heading: '3. 부사절과 단문 접속법(직설법과 구분)',
+            body: 'para que, antes de que, con tal de que, a menos que, sin que, por + 형/부 + que 등은 접속법을 취합니다. cuando, hasta que, mientras, después de que, aunque, como 등은 미래·가정이면 접속법, 이미 이루어진 사실·일반 반복이면 직설법을 씁니다. 단문에서 quizá/tal vez는 직설법·접속법 모두 가능하나 a lo mejor는 직설법만, ojalá (que)는 접속법을 씁니다.',
+            examples: [
+              { es: 'Te voy a llamar antes de que salgas de tu casa.', ko: '네가 집에서 나가기 전에 전화할게.' },
+              { es: 'A lo mejor llego tarde. / ¡Ojalá (que) haya nieve!', ko: '아마 회의에 늦었을 거야. / 눈이 있으면 좋을 텐데!' },
+              { es: 'Aunque llueve/llueva, van a jugar. (사실/일반 vs 가정·미확실)', ko: '비/가정 상황에 따른 직설법·접속법 선택' }
+            ]
+          }
+        ],
+        exercises: [
+          {
+            id: 'd3-e1',
+            type: 'fill',
+            typeLabel: '빈칸 채우기',
+            prompt: 'Espero que tú (ir) ________ a la biblioteca para estudiar.',
+            hint: '희망·기대 동사 espero que 뒤에는 접속법 현재를 씁니다. ir의 불규칙 접속법 현재 tú형을 떠올려 보세요.',
+            answer: 'vayas',
+            rationale: 'ir의 접속법 현재는 vaya- 어간을 쓰므로 2인칭 단수(tú)는 vayas입니다.'
+          },
+          {
+            id: 'd3-e2',
+            type: 'fill',
+            typeLabel: '빈칸 채우기',
+            prompt: 'No voy al cine esta tarde a menos que tú (querer) ________.',
+            hint: 'a menos que(~하지 않는다면)는 접속법을 취합니다. querer의 어간 모음 변화를 확인하세요.',
+            answer: 'quieras',
+            rationale: 'a menos que 뒤에는 접속법 현재가 오며, querer(e→ie)의 tú형은 quieras입니다.'
+          },
+          {
+            id: 'd3-e3',
+            type: 'fill',
+            typeLabel: '빈칸 채우기',
+            prompt: 'A lo mejor ella (salir) ________ esta noche con su familia.',
+            hint: 'a lo mejor는 항상 직설법만 사용하는지 접속법을 사용하는지 주의하세요.',
+            answer: 'sale (또는 saldrá)',
+            rationale: 'a lo mejor는 quizá/tal vez와 달리 항상 직설법을 사용합니다.'
+          },
+          {
+            id: 'd3-e4',
+            type: 'error',
+            typeLabel: '틀린 문법 찾기',
+            prompt: 'Dudo que Juan es peruano.',
+            hint: 'dudar que(의심하다)가 유도하는 법이 직설법인지 접속법인지 확인하세요.',
+            answer: 'es → sea',
+            rationale: 'dudar que는 불확실·의심을 나타내므로 접속법 현재 sea를 써야 합니다.'
+          },
+          {
+            id: 'd3-e5',
+            type: 'error',
+            typeLabel: '틀린 문법 찾기',
+            prompt: 'Es lógico que estés triste.',
+            hint: '무인칭 평가 표현 es lógico que 뒤의 접속법 현재 estés를 점검하세요.',
+            answer: '정답 문장 (오류 없음)',
+            rationale: 'es lógico que(당연하다) 같은 무인칭 평가 뒤에는 접속법 현재 estés가 자연스럽고 옳습니다.'
+          },
+          {
+            id: 'd3-e6',
+            type: 'judge',
+            typeLabel: '고치기 / 그대로 두기',
+            prompt: 'Te voy a llamar antes de que sales de tu casa.',
+            hint: 'antes de que(~하기 전에)는 항상 접속법을 쓰는지 직설법을 쓰는지 확인하세요.',
+            answer: '고침 → Te voy a llamar antes de que salgas de tu casa.',
+            rationale: 'antes de que는 시간상 아직 일어나지 않은 선행 조건이므로 항상 접속법(salgas)을 씁니다.'
+          },
+          {
+            id: 'd3-e7',
+            type: 'judge',
+            typeLabel: '고치기 / 그대로 두기',
+            prompt: 'Busco una secretaria que hable bien español.',
+            hint: '특정 인물이 아니라 조건에 맞는 사람을 찾는 상황에서의 형용사절 접속법을 보세요.',
+            answer: '그대로 둠 (옳은 문장)',
+            rationale: '스페인어를 잘하는 비서라는 불특정·희망 대상을 찾고 있으므로 접속법 hable이 옳습니다.'
+          },
+          {
+            id: 'd3-e8',
+            type: 'comp',
+            typeLabel: '작문',
+            prompt: '나는 네가 이것을 이해하기 바란다.',
+            hint: 'esperar que + 접속법 현재(entender: e→ie) 구조를 사용해 보세요.',
+            answer: 'Espero que tú entiendas esto. (또는 Espero que entiendas esto.)',
+            rationale: '주절(yo espero)과 종속절(tú) 주어가 다르므로 접속법 현재 entiendas를 씁니다.'
+          }
+        ]
+      },
+      {
+        id: 'day4',
+        badge: 'DAY 04 · LECCIONES 16–17',
+        title: '4일차: 미래·가능, 명령법, 접속법 불완료과거와 si 가정문',
+        subtitle: '미래/가능 불규칙 어간 · 긍정/부정 명령과 대명사 결합 · 접속법 불완료과거 & si 가정문',
+        grammarBlocks: [
+          {
+            heading: '1. 직설법 미래·미래완료·가능·가능완료와 불규칙 어간',
+            body: '미래(동사원형 + -é, -ás, -á, -emos, -éis, -án)와 가능(동사원형 + -ía, -ías, -ía, -íamos, -íais, -ían)은 완료형(habré/habría + p.p.)과 함께 미래/과거 시점뿐 아니라 현재·과거 추측, 완곡 표현, 과거 속 미래를 나타냅니다. 불규칙 어간: pondr-, tendr-, valdr-, saldr-, vendr-, cabr-, habr-, podr-, querr-, sabr-, dir-, har-.',
+            examples: [
+              { es: 'Para el viernes, ya habremos leído el libro.', ko: '금요일까지 우리는 이미 책 읽기를 끝낼 것이다.' },
+              { es: 'Serían las once de la noche cuando llegó mi amigo.', ko: '친구가 도착했을 때는 밤 11시였을 것이다.' },
+              { es: 'Querría / Quisiera un café caliente.', ko: '따뜻한 커피를 원합니다. (정중·완곡 표현)' }
+            ]
+          },
+          {
+            heading: '2. 명령법(긍정·부정)과 목적·재귀대명사 결합',
+            body: '긍정 명령 tú는 직설법 3인칭 단수(단 불규칙 8개: di, haz, ve, sé, pon, sal, ven, ten), usted/ustedes는 접속법 현재 3인칭 단/복수, nosotros는 접속법 1인칭 복수(-mos에서 s 탈락 후 -nos 결합: levantémonos), vosotros는 원형 -r 대신 -d(-os 결합: lavaos, 예외 irse → idos). 부정 명령은 no + 접속법 현재입니다. 대명사는 긍정 명령 뒤에 붙여 악센트를 유지하고, 부정 명령 앞에는 분리해 두며, 간접+직접 순(le/les → se)을 지킵니다.',
+            examples: [
+              { es: 'Dime la verdad. → Dímela. / No me la digas.', ko: '나에게 진실을 말해라. → 그것을 말해줘. / 말하지 마라.' },
+              { es: 'Ponle el abrigo. → Pónselo. / Ponte el abrigo. → Póntelo.', ko: '그에게 외투를 입혀라 → 입혀줘 / 외투를 입어라 → 입어라.' },
+              { es: 'No te levantes. / No os levantéis.', ko: '일어나지 마(tú). / 일어나지 마(vosotros).' }
+            ]
+          },
+          {
+            heading: '3. 접속법 불완료과거(-ra/-se)와 si 가정문',
+            body: '접속법 불완료과거는 직설법 단순과거 3인칭 복수(-ron)에서 -ron을 떼고 -ra(또는 -se) 어미를 붙입니다(예: tuvieron → tuviera, estuvieron → estuviera, pudieron → pudiera, vinieron → viniera). 시제 일치와 si 가정문 공식: (1) 단순조건 Si + 직설법 현재/현재완료 → 직설법 현재/명령/미래(*si절 접속법 현재 불가*), (2) 현재사실 반대 Si + 접속법 불완료과거 → 조건법 단순, (3) 과거사실 반대 Si + 접속법 과거완료(hubiera + p.p.) → 조건법 완료(habría + p.p.) 또는 현재 결과 추측 시 조건법 단순.',
+            examples: [
+              { es: 'Si tuviera dinero, compraría un coche.', ko: '(지금) 내가 돈이 있다면, 차를 살 텐데.' },
+              { es: 'Si yo hubiera tenido dinero, habría comprado ese coche.', ko: '만약 (그때) 내가 돈이 있었더라면, 차를 샀었을 텐데.' },
+              { es: 'Si yo hubiera ido a Colombia de niño, ahora hablaría español bien.', ko: '어릴 때 콜롬비아에 갔었더라면, 지금 스페인어를 잘할 텐데.' }
+            ]
+          }
+        ],
+        exercises: [
+          {
+            id: 'd4-e1',
+            type: 'fill',
+            typeLabel: '빈칸 채우기',
+            prompt: 'Si usted me (pedir) ________ ayuda, yo lo ayudaría.',
+            hint: '귀결절에 조건법 단순(ayudaría)이 쓰인 현재 사실과 반대되는 가정문입니다. pedir의 단순과거 3인칭 복수 어간을 떠올려 보세요.',
+            answer: 'pidiera (또는 pidiese)',
+            rationale: '현재 사실 반대 가정문(Si + 접속법 불완료과거 → 조건법 단순)이며, pedir(pidieron)에서 pidiera/pidiese가 됩니다.'
+          },
+          {
+            id: 'd4-e2',
+            type: 'fill',
+            typeLabel: '빈칸 채우기',
+            prompt: 'Si yo (haber) ________ tenido más dinero, habría comprado esa casa.',
+            hint: '귀결절이 habría comprado(조건법 완료)이므로 과거 사실 반대 가정문입니다.',
+            answer: 'hubiera (또는 hubiese)',
+            rationale: '과거 사실 반대 가정문은 Si + 접속법 과거완료(hubiera/hubiese + p.p.) → 조건법 완료(habría + p.p.) 구조를 취합니다.'
+          },
+          {
+            id: 'd4-e3',
+            type: 'fill',
+            typeLabel: '빈칸 채우기',
+            prompt: 'Ponle la chaqueta a tu hija. (부정 명령, 대명사 대치) → ________ la chaqueta.',
+            hint: '부정 명령은 no + 접속법 현재이며, 목적대명사는 동사 앞에 옵니다. le + la는 어떻게 변할까요?',
+            answer: 'No se la pongas',
+            rationale: 'poner의 tú형 부정 명령은 no pongas이고, le + la가 결합할 때 간접목적어가 se로 바뀌어 No se la pongas가 됩니다.'
+          },
+          {
+            id: 'd4-e4',
+            type: 'error',
+            typeLabel: '틀린 문법 찾기',
+            prompt: 'Si tenga dinero, voy a comprar un coche.',
+            hint: '단순 조건 si절에서 접속법 현재를 쓸 수 있는지 확인하세요.',
+            answer: 'tenga → tengo',
+            rationale: '스페인어 단순 조건 si절에는 접속법 현재를 쓰지 않고 직설법 현재(tengo)를 사용합니다.'
+          },
+          {
+            id: 'd4-e5',
+            type: 'error',
+            typeLabel: '틀린 문법 찾기',
+            prompt: 'No me digas la verdad. / Dímela.',
+            hint: '부정 명령의 대명사 위치와 긍정 명령 결합 시 강세 악센트를 점검하세요.',
+            answer: '정답 문장 (둘 다 옳음)',
+            rationale: '부정 명령에서는 대명사가 동사 앞에 오고(No me digas), 긍정 명령에서는 뒤에 붙어 강세 규칙에 따라 Dímela가 됩니다.'
+          },
+          {
+            id: 'd4-e6',
+            type: 'judge',
+            typeLabel: '고치기 / 그대로 두기',
+            prompt: 'Yo esperaba que tú ir a la biblioteca para estudiar.',
+            hint: '주절 동사 esperaba가 과거 시제일 때 종속절 동사 ir의 시제·법을 확인하세요.',
+            answer: '고침 → Yo esperaba que tú fueras (또는 fueses) a la biblioteca para estudiar.',
+            rationale: '과거 시제 주절(esperaba) 뒤에는 접속법 불완료과거(fueras/fueses)를 써야 합니다.'
+          },
+          {
+            id: 'd4-e7',
+            type: 'judge',
+            typeLabel: '고치기 / 그대로 두기',
+            prompt: 'Ellos vendrán la semana que viene.',
+            hint: 'venir의 미래 시제 불규칙 어간(vendr-)과 3인칭 복수 어미(-án)를 확인하세요.',
+            answer: '그대로 둠 (옳은 문장)',
+            rationale: 'venir의 미래 불규칙 어간은 vendr-이며, 3인칭 복수형 vendrán은 문법적으로 옳습니다.'
+          },
+          {
+            id: 'd4-e8',
+            type: 'comp',
+            typeLabel: '작문',
+            prompt: '만약 우리가 좀 더 일찍 일어났다면, 비행기를 놓치지 않았을 텐데.',
+            hint: '과거 사실 반대 가정문: Si + 접속법 과거완료(levantarse) → 조건법 완료(no perder el avión).',
+            answer: 'Si nos hubiéramos levantado un poco más temprano, no habríamos perdido el avión.',
+            rationale: '과거 사실 반대의 조건절은 hubiéramos levantado, 귀결절은 no habríamos perdido el avión으로 표현합니다.'
+          }
+        ]
+      },
+      {
+        id: 'day5',
+        badge: 'DAY 05 · DRILLS PART 1',
+        title: '5일차: 시험 유형 집중 ① — 빈칸 채우기 & 틀린 문법 찾기',
+        subtitle: '제13과~제17과 통합 · 시제/인칭/법/대명사·관사 함정 공략',
+        grammarBlocks: [
+          {
+            heading: '5일차 풀이 체크리스트 (빈칸 채우기 & 틀린 문법 찾기)',
+            body: '문제를 풀 때 [1. 시간 표지·주절 시제 → 2. 접속법·가정문·명령법 조건 → 3. 주어 인칭·수 일치 → 4. 목적대명사·관사·관계사 성·수] 순서로 확인하세요. 틀린 문법 찾기에서는 시제와 인칭 변화가 문장 전체의 맥락과 맞는지 우선 점검합니다.',
+            examples: [
+              { es: '시제 함정', ko: '현재완료 vs 부정과거 vs 과거완료 / 단순조건 vs 현재/과거 사실 반대 가정문' },
+              { es: '인칭·법 함정', ko: '긍정/부정 명령 인칭 변화 / 접속법 현재·불완료과거 1·2인칭 복수 어간' },
+              { es: '대명사·관계사 함정', ko: 'le/les → se, 대명사 결합 위치, cuyo 및 백 단위 형용사 성·수 일치' }
+            ]
+          }
+        ],
+        exercises: [
+          {
+            id: 'd5-e1',
+            type: 'fill',
+            typeLabel: '빈칸 채우기 (13과)',
+            prompt: 'Antes de comenzar el partido, el estadio ya ________ lleno. (estar)',
+            hint: '경기가 시작되기 전(과거 시점)에 이미 경기장이 가득 차 있던 상태입니다.',
+            answer: 'había estado',
+            rationale: '과거 기준 시점(comenzar/llegar 등 과거 시점)보다 먼저 성립한 완료·상태이므로 과거완료 había estado를 씁니다.'
+          },
+          {
+            id: 'd5-e2',
+            type: 'fill',
+            typeLabel: '빈칸 채우기 (14과)',
+            prompt: 'El piso ________ vivo está en la segunda planta.',
+            hint: '장소 선행사 piso를 받는 관계부사 또는 전치사+관계대명사를 넣으세요.',
+            answer: 'donde (또는 en que)',
+            rationale: '장소 선행사 뒤에서 "~하는 곳/층"을 나타낼 때 관계부사 donde 또는 en que를 씁니다.'
+          },
+          {
+            id: 'd5-e3',
+            type: 'fill',
+            typeLabel: '빈칸 채우기 (15과)',
+            prompt: 'Es importante que se (aprender) ________ cómo escribir bien.',
+            hint: '무인칭 평가 es importante que 뒤에는 접속법 현재를 사용합니다.',
+            answer: 'aprenda',
+            rationale: 'es importante que 뒤에는 접속법 현재가 오며, se impersonales/pasivas reflejas 구조와 함께 aprenda를 씁니다.'
+          },
+          {
+            id: 'd5-e4',
+            type: 'fill',
+            typeLabel: '빈칸 채우기 (16과)',
+            prompt: 'Dígame la verdad. (간접·직접목적어를 모두 대명사로 바꿀 때) → ________.',
+            hint: 'usted 명령 dígame에서 me와 la verdades(la)가 결합할 때의 위치와 강세 악센트를 확인하세요.',
+            answer: 'Dígamela',
+            rationale: '긍정 명령 뒤에 간접목적어 me + 직접목적어 la를 붙이고, 강세 위치에 따라 Dígamela에 악센트를 표시합니다.'
+          },
+          {
+            id: 'd5-e5',
+            type: 'fill',
+            typeLabel: '빈칸 채우기 (17과)',
+            prompt: 'Si yo (tener) ________ tiempo, tomaría café con tranquilidad.',
+            hint: '귀결절 tomaría(조건법 단순)와 짝을 이루는 현재 사실 반대 가정문입니다.',
+            answer: 'tuviera (또는 tuviese)',
+            rationale: 'tener의 단순과거 3인칭 복수 tuvieron에서 어간 tuvier-/tuvies-를 취해 tuviera/tuviese가 됩니다.'
+          },
+          {
+            id: 'd5-e6',
+            type: 'error',
+            typeLabel: '틀린 문법 찾기 (시제·법)',
+            prompt: 'Cuando ellos lleguen al hospital mañana, tienen que lavarse las manos.',
+            hint: 'mañana(미래 시점)를 가리키는 cuando 절에서 접속법 현재를 썼는지 확인하세요.',
+            answer: '정답 문장 (오류 없음 — 미래 시점 cuando절에 접속법 현재 lleguen 사용 옳음)',
+            rationale: '미래 사건을 나타내는 cuando절에는 접속법 현재(lleguen)를 사용하는 것이 문법적으로 맞습니다.'
+          },
+          {
+            id: 'd5-e7',
+            type: 'error',
+            typeLabel: '틀린 문법 찾기 (인칭·동사변형)',
+            prompt: 'No te levantes tú, pero que se levante él.',
+            hint: '부정 명령 tú형 levantes와 usted/él형 levante의 어미를 비교해 보세요.',
+            answer: '정답 문장 (Levantar는 -ar 동사이므로 접속법 현재 tú형 levantes, él형 levante가 옳음)',
+            rationale: '-ar 동사 levantar의 접속법 현재는 -e 어미를 취하므로 tú는 levantes, él/usted는 levante가 맞습니다.'
+          },
+          {
+            id: 'd5-e8',
+            type: 'error',
+            typeLabel: '틀린 문법 찾기 (시제·동사형태)',
+            prompt: 'Mi tío nos recomendó que leemos los libros clásicos.',
+            hint: '주절 동사 recomendó가 과거 시제일 때 종속절 동사 leer의 시제와 법을 살펴보세요.',
+            answer: 'leemos → leyéramos (또는 leyésemos)',
+            rationale: '과거 시제 주절(recomendó)에 이어지는 접속법이므로 접속법 불완료과거 leyéramos/leyésemos를 써야 합니다.'
+          },
+          {
+            id: 'd5-e9',
+            type: 'error',
+            typeLabel: '틀린 문법 찾기 (일치·대명사)',
+            prompt: 'Los chicos no solo cantan sino que también bailan.',
+            hint: 'no solo A sino (que) también B 구조와 3인칭 복수 동사 일치를 점검하세요.',
+            answer: '정답 문장 (오류 없음)',
+            rationale: 'no solo ~ sino que también ~ 구조와 3인칭 복수(ellos) 동사 cantan, bailan이 모두 정확합니다.'
+          },
+          {
+            id: 'd5-e10',
+            type: 'error',
+            typeLabel: '틀린 문법 찾기 (관사·관계사)',
+            prompt: 'La chica con quien sale Andrés es rubia.',
+            hint: '사람 선행사 chica와 전치사 con 뒤에 관계대명사 quien을 쓴 부분을 확인하세요.',
+            answer: '정답 문장 (오류 없음 — con quien / con la que / con la cual 모두 가능)',
+            rationale: '사람 선행사이고 전치사 con이 동반되었으므로 con quien을 사용하는 것이 자연스럽고 옳습니다.'
+          }
+        ]
+      },
+      {
+        id: 'day6',
+        badge: 'DAY 06 · DRILLS PART 2',
+        title: '6일차: 시험 유형 집중 ② — 고치기/그대로 두기 & 작문',
+        subtitle: '제13과~제17과 통합 · 정오 판별 실전 및 한국어 → 스페인어 작문 완성',
+        grammarBlocks: [
+          {
+            heading: '작문 4대 자기점검 기준 (Self-Check Criteria)',
+            body: '작문을 마친 뒤에는 반드시 아래 4가지를 차례로 점검하세요. (1) 동사 시제·법·불규칙: 현재/과거완료, 접속법 현재/불완료과거, 미래/가능, 명령법이 문맥에 맞는지, (2) 인칭·성·수 일치: 주어 인칭과 cuyo·백 단위 수사·형용사 성·수가 맞는지, (3) 전치사·관사·대명사: 필수 전치사, 관사 생략/중성 lo, 대명사 위치와 le/les → se 변환이 맞는지, (4) 강세 악센트: 미래/가능/과거·명령 결합형 등 필수 악센트가 빠지지 않았는지 확인합니다.',
+            examples: [
+              { es: '1. 시제·법', ko: '과거 기준 시제 일치 · 가정문 3유형 · 접속법 유발 표현 여부' },
+              { es: '2. 인칭·성·수', ko: '주어-동사 인칭/수, cuyo 및 백 단위(-os/-as) 일치' },
+              { es: '3. 전치사·관사·대명사', ko: '목적대명사 순서/결합, 관사 유무, lo 용법' },
+              { es: '4. 악센트(Tilde)', ko: 'hablará, habría, dígamela, póntelo 등 필수 강세 표기' }
+            ]
+          }
+        ],
+        exercises: [
+          {
+            id: 'd6-e1',
+            type: 'judge',
+            typeLabel: '고치기 / 그대로 두기',
+            prompt: 'Todavía usted no ha estado en mi país.',
+            hint: 'todavía + 현재완료(ha estado)와 usted 인칭 일치를 확인하세요.',
+            answer: '그대로 둠 (옳은 문장)',
+            rationale: '현재까지의 경험 부정을 나타내는 todavía + 현재완료(ha estado)가 usted 주어와 정확히 일치합니다.'
+          },
+          {
+            id: 'd6-e2',
+            type: 'judge',
+            typeLabel: '고치기 / 그대로 두기',
+            prompt: 'Si tú hubieras estudiado inglés, habrías ido a Inglaterra.',
+            hint: '과거 사실 반대 가정문(Si + 접속법 과거완료 → 조건법 완료)의 구조를 확인하세요.',
+            answer: '그대로 둠 (옳은 문장)',
+            rationale: '과거 사실에 반대되는 가정의 조건절(hubieras estudiado)과 귀결절(habrías ido)이 올바르게 대응합니다.'
+          },
+          {
+            id: 'd6-e3',
+            type: 'judge',
+            typeLabel: '고치기 / 그대로 두기',
+            prompt: 'No me diga la verdad. (문맥: tú에게 하는 부정 명령)',
+            hint: 'tú에게 하는 부정 명령과 usted에게 하는 부정 명령의 어미를 구분하세요.',
+            answer: '고침 → No me digas la verdad. (tú 기준일 때)',
+            rationale: 'decir의 접속법 현재는 diga(él/usted) / digas(tú)이므로, 너(tú)에게 말하지 말라고 할 때는 digas를 씁니다.'
+          },
+          {
+            id: 'd6-e4',
+            type: 'judge',
+            typeLabel: '고치기 / 그대로 두기',
+            prompt: 'Me encantó el modo como se actuaba Elena.',
+            hint: '방식을 나타내는 관계부사 como의 쓰임과 문장 구조를 확인하세요.',
+            answer: '그대로 둠 (옳은 문장)',
+            rationale: 'el modo como ~는 "~하는 방식"을 나타내는 자연스러운 관계부사 용법입니다.'
+          },
+          {
+            id: 'd6-e5',
+            type: 'judge',
+            typeLabel: '고치기 / 그대로 두기',
+            prompt: 'Por muy fácil que te parece el examen, debes esforzarte más.',
+            hint: 'por + 형용사/부사 + que(~아무리 ~할지라도) 뒤에 오는 동사의 법을 확인하세요.',
+            answer: '고침 → Por muy fácil que te parezca el examen, debes esforzarte más.',
+            rationale: 'por muy + 형용사 + que는 양보·가정적 뉘앙스를 동반하므로 접속법 parezca를 씁니다.'
+          },
+          {
+            id: 'd6-e6',
+            type: 'comp',
+            typeLabel: '작문 (13과·16과)',
+            prompt: '그들은 내년에 영국으로 여행 갈 것이다.',
+            hint: '직설법 미래 viajar(viajarán)과 el año próximo / el año que viene, a Inglaterra를 활용하세요.',
+            answer: 'Ellos viajarán a Inglaterra el año que viene (el próximo año).',
+            rationale: '미래 시점의 여행 계획을 나타내므로 직설법 미래 3인칭 복수 viajarán을 사용합니다.'
+          },
+          {
+            id: 'd6-e7',
+            type: 'comp',
+            typeLabel: '작문 (14과)',
+            prompt: '우리가 어제 시내에서 보았던 사람은 콜롬비아 사람이다.',
+            hint: '"우리가 어제 시내에서 보았던 사람"은 La persona que vimos ayer en el centro (또는 Quien vimos...)로 표현할 수 있습니다.',
+            answer: 'La persona que vimos ayer en el centro es colombiana.',
+            rationale: '사람 선행사(persona)와 목적격 관계대명사 que, 부정과거 vimos를 연결하고 국적 형용사 colombiana를 씁니다.'
+          },
+          {
+            id: 'd6-e8',
+            type: 'comp',
+            typeLabel: '작문 (15과)',
+            prompt: '우리 가족은 수영장이 있는 집을 갖기를 원한다.',
+            hint: 'querer tener + un piso/una casa que + 접속법 현재(tenga) 구조를 사용해 보세요.',
+            answer: 'Mi familia quiere tener una casa que tenga piscina.',
+            rationale: '수영장이 있는 집은 특정한 실제 집이 아니라 원하는 조건의 집이므로 형용사절에 접속법 tenga를 씁니다.'
+          },
+          {
+            id: 'd6-e9',
+            type: 'comp',
+            typeLabel: '작문 (16과)',
+            prompt: '누구에게도 거짓말 하지 마라.',
+            hint: 'tú 기준 부정 명령 mentir(mientas)와 "누구에게도" a nadie를 활용해 보세요.',
+            answer: 'No le mientas a nadie. (또는 No mientas a nadie.)',
+            rationale: 'mentir(e→ie)의 접속법 현재 tú형은 mientas이며, 부정 명령이므로 No mientas a nadie가 됩니다.'
+          },
+          {
+            id: 'd6-e10',
+            type: 'comp',
+            typeLabel: '작문 (17과)',
+            prompt: '만약 그때 당신이 그 집을 샀었더라면, 돈을 많이 벌었을 텐데.',
+            hint: '과거 사실 반대 가정문: Si usted hubiera comprado aquella casa (또는 esa casa), habría ganado mucho dinero.',
+            answer: 'Si usted hubiera comprado esa casa, habría ganado mucho dinero.',
+            rationale: '과거 사실 반대 가정문으로 조건절에 hubiera comprado, 귀결절에 habría ganado를 사용합니다.'
+          }
+        ]
+      }
+    ];
+
+    const STORAGE_KEY = 'es_13_17_6day_worksheet_state_v1';
+
+    // Default persisted state
+    let appState = {
+      activeTab: 'day1',
+      answers: {},       // exerciseId -> string
+      completed: {},     // exerciseId -> boolean
+      showAnswers: {},   // exerciseId -> boolean
+      showNotes: {}      // exerciseId -> boolean
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          appState = {
+            activeTab: parsed.activeTab || 'day1',
+            answers: parsed.answers || {},
+            completed: parsed.completed || {},
+            showAnswers: parsed.showAnswers || {},
+            showNotes: parsed.showNotes || {}
+          };
+        }
+      } catch (err) {
+        console.error('Failed to load worksheet state:', err);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (err) {
+        console.error('Failed to save worksheet state:', err);
+      }
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast-message');
+      if (!el) return;
+      el.textContent = msg;
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => {
+        el.textContent = '';
+      }, 2200);
+    }
+
+    function getAllExerciseIds() {
+      const ids = [];
+      for (const day of WORKSHEET_DAYS) {
+        for (const ex of day.exercises) {
+          ids.push(ex.id);
+        }
+      }
+      return ids;
+    }
+
+    function updateProgressUI() {
+      const allIds = getAllExerciseIds();
+      const total = allIds.length;
+      let doneCount = 0;
+      for (const id of allIds) {
+        if (appState.completed[id]) doneCount += 1;
+      }
+      const pct = total > 0 ? Math.round((doneCount / total) * 100) : 0;
+
+      const bar = document.getElementById('progress-bar-fill');
+      const text = document.getElementById('progress-summary-text');
+      if (bar) bar.style.width = pct + '%';
+      if (text) text.textContent = `${doneCount} / ${total} 문항 완료 (${pct}%)`;
+    }
+
+    function updateTabStyles() {
+      const tabs = document.querySelectorAll('.day-tab');
+      tabs.forEach((tab) => {
+        const target = tab.getAttribute('data-tab');
+        const isActive = target === appState.activeTab;
+        if (isActive) {
+          tab.className = 'day-tab px-3 py-1.5 text-xs font-semibold rounded-lg border border-ink bg-ink text-white transition whitespace-nowrap cursor-pointer';
+        } else {
+          tab.className = 'day-tab px-3 py-1.5 text-xs font-semibold rounded-lg border border-neutral-200 bg-white text-muted hover:text-ink hover:border-neutral-400 transition whitespace-nowrap cursor-pointer';
+        }
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function renderExerciseCard(ex, index) {
+      const userVal = appState.answers[ex.id] || '';
+      const isCompleted = Boolean(appState.completed[ex.id]);
+      const isAnswerOpen = Boolean(appState.showAnswers[ex.id]);
+      const isNoteOpen = Boolean(appState.showNotes[ex.id]);
+      const isComposition = ex.type === 'comp';
+
+      const inputHtml = isComposition
+        ? `<textarea
+            data-answer-input="${ex.id}"
+            rows="2"
+            placeholder="스페인어 문장을 직접 작성해 보세요..."
+            class="es-text w-full mt-2.5 px-3 py-2 text-sm rounded-lg border border-neutral-300 bg-white text-ink placeholder:text-neutral-400 focus:outline-none focus:border-ink transition"
+          >${escapeHtml(userVal)}</textarea>`
+        : `<input
+            type="text"
+            data-answer-input="${ex.id}"
+            value="${escapeHtml(userVal)}"
+            placeholder="답안 또는 수정 내용을 입력하세요..."
+            class="es-text w-full mt-2.5 px-3 py-2 text-sm rounded-lg border border-neutral-300 bg-white text-ink placeholder:text-neutral-400 focus:outline-none focus:border-ink transition"
+          />`;
+
+      return `
+        <article class="exercise-card p-4 rounded-xl border ${isCompleted ? 'border-neutral-400 bg-neutral-50/60' : 'border-line bg-white'} transition">
+          <div class="flex flex-wrap items-start justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-bold text-ink tabular-nums">Q${index + 1}.</span>
+              <span class="text-[11px] font-semibold px-2 py-0.5 rounded border border-neutral-300 bg-neutral-100 text-neutral-800">
+                ${escapeHtml(ex.typeLabel)}
+              </span>
+            </div>
+
+            <label class="inline-flex items-center gap-1.5 text-xs font-medium text-muted hover:text-ink cursor-pointer select-none no-print">
+              <input
+                type="checkbox"
+                data-complete-checkbox="${ex.id}"
+                ${isCompleted ? 'checked' : ''}
+                class="w-3.5 h-3.5 rounded border-neutral-400 text-ink focus:ring-0 cursor-pointer"
+              />
+              <span>완료</span>
+            </label>
+          </div>
+
+          <p class="es-text text-sm sm:text-[15px] font-medium text-ink mt-2.5 leading-relaxed">
+            ${escapeHtml(ex.prompt)}
+          </p>
+
+          ${inputHtml}
+
+          <div class="mt-3 flex flex-wrap items-center gap-2 no-print">
+            <button
+              type="button"
+              data-toggle-answer="${ex.id}"
+              class="px-2.5 py-1 text-xs font-medium rounded-md border border-neutral-300 bg-white hover:bg-neutral-100 text-ink transition cursor-pointer"
+            >
+              ${isAnswerOpen ? '정답 숨기기' : '정답 보기'}
+            </button>
+            <button
+              type="button"
+              data-toggle-note="${ex.id}"
+              class="px-2.5 py-1 text-xs font-medium rounded-md border border-neutral-200 bg-white hover:bg-neutral-100 text-muted hover:text-ink transition cursor-pointer"
+            >
+              ${isNoteOpen ? '힌트·해설 숨기기' : '힌트·해설 보기'}
+            </button>
+          </div>
+
+          <div class="reveal-content mt-3 space-y-2 ${isAnswerOpen || isNoteOpen ? '' : 'hidden'}">
+            <div class="${isAnswerOpen ? '' : 'hidden'} reveal-box px-3 py-2 rounded-r-lg text-xs sm:text-sm">
+              <span class="font-bold text-ink">정답:</span>
+              <span class="es-text font-semibold text-ink ml-1">${escapeHtml(ex.answer)}</span>
+            </div>
+            <div class="${isNoteOpen ? '' : 'hidden'} px-3 py-2 rounded-lg border border-neutral-200 bg-neutral-50 text-xs text-neutral-700 space-y-1">
+              <div><span class="font-semibold text-ink">힌트:</span> ${escapeHtml(ex.hint)}</div>
+              <div><span class="font-semibold text-ink">해설:</span> ${escapeHtml(ex.rationale)}</div>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderDaySheet(day) {
+      const grammarHtml = day.grammarBlocks
+        .map((block) => {
+          const examplesHtml = block.examples
+            .map(
+              (eg) => `
+              <li class="py-1.5 border-b border-neutral-100 last:border-b-0 flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1">
+                <span class="es-text text-xs sm:text-sm font-medium text-ink">${escapeHtml(eg.es)}</span>
+                <span class="text-xs text-muted">${escapeHtml(eg.ko)}</span>
+              </li>
+            `
+            )
+            .join('');
+
+          return `
+            <div class="p-4 rounded-xl border border-line bg-surface">
+              <h3 class="text-sm font-bold text-ink">${escapeHtml(block.heading)}</h3>
+              <p class="text-xs sm:text-[13px] text-neutral-700 mt-1.5 leading-relaxed">
+                ${escapeHtml(block.body)}
+              </p>
+              <ul class="mt-3 pt-2 border-t border-neutral-200/80">
+                ${examplesHtml}
+              </ul>
+            </div>
+          `;
+        })
+        .join('');
+
+      const exercisesHtml = day.exercises
+        .map((ex, idx) => renderExerciseCard(ex, idx))
+        .join('');
+
+      return `
+        <section id="sheet-${day.id}" class="day-sheet rounded-2xl border border-neutral-300 bg-white p-5 sm:p-6 shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
+          <div class="pb-4 border-b border-line flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+            <div>
+              <span class="text-[11px] font-bold tracking-wider uppercase text-muted">${escapeHtml(day.badge)}</span>
+              <h2 class="text-lg sm:text-xl font-bold text-ink mt-0.5">${escapeHtml(day.title)}</h2>
+              <p class="text-xs sm:text-sm text-muted mt-1">${escapeHtml(day.subtitle)}</p>
+            </div>
+            <div class="text-xs font-medium text-muted no-print">
+              총 ${day.exercises.length}문항
+            </div>
+          </div>
+
+          <!-- Grammar Summary & Examples -->
+          <div class="mt-5">
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="text-xs font-bold uppercase tracking-wider text-neutral-600">
+                핵심 문법 정리 및 예문 (대화문 제외)
+              </h3>
+            </div>
+            <div class="grid grid-cols-1 gap-3.5">
+              ${grammarHtml}
+            </div>
+          </div>
+
+          <!-- Exercises -->
+          <div class="mt-6 pt-5 border-t border-line">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-neutral-600 mb-3">
+              연습문제 (빈칸 채우기 · 틀린 문법 찾기 · 고치기/그대로 두기 · 작문)
+            </h3>
+            <div class="grid grid-cols-1 gap-3.5">
+              ${exercisesHtml}
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderWorksheet() {
+      const container = document.getElementById('worksheet-container');
+      if (!container) return;
+
+      const visibleDays =
+        appState.activeTab === 'all'
+          ? WORKSHEET_DAYS
+          : WORKSHEET_DAYS.filter((d) => d.id === appState.activeTab);
+
+      container.innerHTML = visibleDays.map((day) => renderDaySheet(day)).join('');
+      updateTabStyles();
+      updateProgressUI();
+      bindDynamicEvents();
+    }
+
+    function bindDynamicEvents() {
+      // Answer inputs & textareas
+      document.querySelectorAll('[data-answer-input]').forEach((el) => {
+        el.addEventListener('input', (e) => {
+          const id = e.target.getAttribute('data-answer-input');
+          appState.answers[id] = e.target.value;
+          saveState();
+        });
+      });
+
+      // Completion checkboxes
+      document.querySelectorAll('[data-complete-checkbox]').forEach((el) => {
+        el.addEventListener('change', (e) => {
+          const id = e.target.getAttribute('data-complete-checkbox');
+          appState.completed[id] = e.target.checked;
+          saveState();
+          renderWorksheet();
+        });
+      });
+
+      // Individual answer toggle
+      document.querySelectorAll('[data-toggle-answer]').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          const id = e.currentTarget.getAttribute('data-toggle-answer');
+          appState.showAnswers[id] = !appState.showAnswers[id];
+          saveState();
+          renderWorksheet();
+        });
+      });
+
+      // Individual hint/rationale toggle
+      document.querySelectorAll('[data-toggle-note]').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          const id = e.currentTarget.getAttribute('data-toggle-note');
+          appState.showNotes[id] = !appState.showNotes[id];
+          saveState();
+          renderWorksheet();
+        });
+      });
+    }
+
+    function bindGlobalEvents() {
+      // Day tabs
+      document.querySelectorAll('.day-tab').forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const selected = tab.getAttribute('data-tab');
+          appState.activeTab = selected;
+          saveState();
+          renderWorksheet();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      });
+
+      // Toggle all answers for currently displayed days
+      document.getElementById('btn-toggle-all-answers').addEventListener('click', () => {
+        const targetDays =
+          appState.activeTab === 'all'
+            ? WORKSHEET_DAYS
+            : WORKSHEET_DAYS.filter((d) => d.id === appState.activeTab);
+        const ids = targetDays.flatMap((d) => d.exercises.map((e) => e.id));
+        const allOpen = ids.length > 0 && ids.every((id) => appState.showAnswers[id]);
+
+        ids.forEach((id) => {
+          appState.showAnswers[id] = !allOpen;
+        });
+        saveState();
+        renderWorksheet();
+        showToast(!allOpen ? '선택 범위의 정답을 모두 열었습니다.' : '선택 범위의 정답을 숨겼습니다.');
+      });
+
+      // Toggle all hints & notes for currently displayed days
+      document.getElementById('btn-toggle-all-notes').addEventListener('click', () => {
+        const targetDays =
+          appState.activeTab === 'all'
+            ? WORKSHEET_DAYS
+            : WORKSHEET_DAYS.filter((d) => d.id === appState.activeTab);
+        const ids = targetDays.flatMap((d) => d.exercises.map((e) => e.id));
+        const allOpen = ids.length > 0 && ids.every((id) => appState.showNotes[id]);
+
+        ids.forEach((id) => {
+          appState.showNotes[id] = !allOpen;
+        });
+        saveState();
+        renderWorksheet();
+        showToast(!allOpen ? '힌트·해설을 모두 열었습니다.' : '힌트·해설을 숨겼습니다.');
+      });
+
+      // Print / Save as PDF
+      document.getElementById('btn-print-pdf').addEventListener('click', () => {
+        window.print();
+      });
+
+      // Reset all saved progress and answers
+      document.getElementById('btn-reset-progress').addEventListener('click', () => {
+        appState.answers = {};
+        appState.completed = {};
+        appState.showAnswers = {};
+        appState.showNotes = {};
+        saveState();
+        renderWorksheet();
+        showToast('입력한 답안과 진행률이 초기화되었습니다.');
+      });
+    }
+
+    // Initialize application
+    document.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      bindGlobalEvents();
+      renderWorksheet();
+    });
+  </script>
+</body>
+</html>
